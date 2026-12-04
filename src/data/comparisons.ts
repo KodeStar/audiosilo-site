@@ -64,6 +64,11 @@ export interface ComparisonGridData {
 
 const ABSORB = 'https://github.com/pounat/absorb'
 const AUDIOBOOTH = 'https://github.com/AudioBooth/AudioBooth'
+const AUDIOSILO_SSO: FeatureCell = {
+  mark: 'yes',
+  note: 'Console and web player from 2.7.0',
+  href: 'https://docs.audiosilo.app/users/admin/single-sign-on',
+}
 
 /** Sources: audiosilo-vs-the-competition.md and the READMEs it links. */
 const competition: ComparisonGridData = {
@@ -285,7 +290,7 @@ const competition: ComparisonGridData = {
         {
           kind: 'feature',
           label: 'Single sign-on (OIDC)',
-          cells: [{ mark: 'no', note: 'Not yet' }, { mark: 'yes' }, { mark: 'yes' }, { mark: 'yes' }],
+          cells: [AUDIOSILO_SSO, { mark: 'yes' }, { mark: 'yes' }, { mark: 'yes' }],
         },
         {
           kind: 'feature',
@@ -408,7 +413,7 @@ const audiobookshelf: ComparisonGridData = {
         {
           kind: 'feature',
           label: 'Single sign-on (OIDC)',
-          cells: [{ mark: 'no', note: 'Not yet' }, { mark: 'yes' }],
+          cells: [AUDIOSILO_SSO, { mark: 'yes' }],
         },
         {
           kind: 'feature',
