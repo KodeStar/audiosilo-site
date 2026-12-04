@@ -37,8 +37,8 @@ The server waits until the scan has finished. Then it matches the new books in o
 
 For each new book, the server:
 
-1. Looks it up by the ASIN or ISBN in its file tags or its Audiobookshelf `metadata.json`, if it has one.
-2. Otherwise searches the community database with the book's details, the same search as **Match with community metadata** on a book's page.
+1. Looks it up by its own ASIN or ISBN, including one from an Audiobookshelf `metadata.json` beside the book.
+2. Otherwise searches the community database with the book's details, as **Find matches** in Health does. An ASIN or ISBN in the file tags is only a hint for that search. It makes a confident match only when the title, series and length fit.
 3. Applies a **confident** match. Anything less certain waits for you.
 
 A confident match is the same rule a **Match automatically** run in Health uses. The score is 90% or more, it usually leads the next candidate by 10 points, and the recording's length is close to your files.
@@ -50,7 +50,7 @@ A confident match writes the community title, author, narrator, series and the o
 Two things never change:
 
 - **Fields you edited or locked** keep your values.
-- **A book whose identifier the community doesn't know** keeps the details it arrived with.
+- **A book whose own ASIN or ISBN the community doesn't know** keeps the details it arrived with.
 
 A book that arrived with its own ASIN or ISBN is refreshed from its community record under the same rule. If that recording's length differs too much from your files, the book keeps its details and the suggestion waits for review.
 
@@ -84,13 +84,16 @@ To match those, use **Match automatically** in Health. That run asks you what to
 
 ## Books from LibriVox
 
-A book you add with **Find on LibriVox** now takes its recording's title, author and narrator after the download. This works even with **Match new books when they are added** switched off, because you chose the recording yourself.
+A book you add with **Find on LibriVox** now takes its recording's title, author and narrator after the download. This works even with **Match new books when they are added** switched off, because you chose the recording yourself. It needs **Look up community metadata** on.
 
 ## Good to know
 
 - It needs **Look up community metadata** on. While that is off, nothing is matched. Books added meanwhile go into the next batch after it is back on.
 - Matching on add sends the same search terms as a match you start yourself: the book's tags, up to three folder names and its length. Full paths and who is listening stay on your server. See [What matching sends](https://docs.audiosilo.app/users/admin/books#what-matching-sends).
-- One scan can produce two runs: one that looks books up by ASIN or ISBN, and one that searches for the rest.
+- A wrong ASIN in a file tag can still look confident. While matching on add is on, check new books on their pages, and correct the tag or match the book by hand.
+- When a lookup fails, for example because the service didn't answer in time, a later automatic run tries that book again, up to three times over the next hour. After that, the book stays under **Not matched to community metadata** in Health for you.
+- If the community service doesn't answer at all, the server waits an hour before matching new books again. The settings row and the Health card say when.
+- One scan can produce two runs: one that looks books up by their own ASIN or ISBN, and one that searches for the rest.
 - The first-run setup's community metadata step shows the switch too.
 
 ## More
