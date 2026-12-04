@@ -1,6 +1,6 @@
 ---
 title: "Merge two spellings of an author, and see what a match will write"
-description: "In AudioSilo 2.7, the console merges two spellings of an author, narrator or series, with Undo. The Match dialog ticks what a match run would write, and held matches list why."
+description: "In AudioSilo 2.7, merging two spellings of an author, narrator or series changes every book or none, and so does Undo. The Match dialog ticks what a match run would write."
 kind: feature
 published: 2026-12-04
 verified: 2026-12-04
@@ -25,7 +25,7 @@ related:
 draft: true
 ---
 
-AudioSilo 2.7 makes tidying a library in the admin console safer. You can merge two spellings of an author, narrator or series in one step, and undo it. The Match dialog now ticks exactly what accepting will write, and a match run lists every reason it held a book back.
+AudioSilo 2.7 makes tidying a library in the admin console safer. Merging two spellings of an author, narrator or series now changes every book or none, and its **Undo** does the same. The Match dialog now ticks exactly what accepting will write, and a match run lists every reason it held a book back.
 
 ## Merge two spellings of a person
 
@@ -47,7 +47,7 @@ Every book's main series takes that spelling, and each book keeps its place in t
 
 Select **Undo** in the confirmation. Each book gets back its earlier name, whether that was your edit or the community value. A name that came from the book's files or folder follows them again.
 
-Undo skips a book whose name someone has changed since, or that a scan found had moved. It restores the others and lists up to three of the skipped books.
+Undo skips a book whose name someone has changed or reverted since, or that a scan found had moved. It restores the others and lists up to three of the skipped books.
 
 ## The Match dialog ticks what accepting writes
 
@@ -70,7 +70,7 @@ In a **Match automatically** run, a row under **To review** marked **Held for re
 
 ## Ignore one duplicate at a time
 
-In **Health > Likely duplicates**, **They're different books** hides one group, or one pair from two libraries, and deletes nothing. Other pairs that include the same book stay listed. **Show ignored** brings a hidden one back.
+In **Health > Likely duplicates**, **They're different books** hides one group, or one pair from two libraries, and deletes nothing. Other pairs that include the same book stay listed. To bring one back, choose **Show ignored**, then **Suggest as duplicates again** on its card. A pair from two libraries needs **Include other libraries** on first.
 
 ## Also in the console
 
