@@ -66,7 +66,7 @@ Once the share answers again, play the book or read it again.
 
 ## Upgrades say the server is starting
 
-A big upgrade can spend a while updating the database before the server is ready. In 2.7, the server answers during that time instead of refusing connections. A browser shows **AudioSilo is starting** and reloads by itself when the server is ready. An open 2.7.0 player picks up by itself too.
+A big upgrade can spend a while updating the database before the server is ready. In 2.7, the server answers during that time instead of refusing connections. A browser shows **AudioSilo is starting** and reloads by itself when the server is ready. A player that is already open says the server isn't answering, then refreshes its lists by itself when the server is ready.
 
 ## Docker: a health check and a safer start
 
