@@ -103,7 +103,7 @@ The Bridge adds one book at a time. Audible backups and the podcast episodes you
 
 Every listener sees this part. When a book is matched to a LibriVox recording, its **About** card ends with **Also free on LibriVox**, which opens the recording's page on librivox.org.
 
-A book is matched by its ASIN or ISBN, or by an admin in the console. LibriVox downloads rarely carry either number. So from 2.7.0, the book page also reads the community details of a book an admin matched in the console. A book added from LibriVox is matched already.
+A book added from LibriVox is matched already.
 
 ## Good to know
 
