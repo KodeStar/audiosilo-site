@@ -104,7 +104,7 @@ Press **Play** on an episode that **Plays on demand**. The player shows **Gettin
 - **Check for new episodes**, on a show you follow, asks the server to look now (once a minute per show). From server 2.5.0 it waits for the check, then shows what's new.
 - **Show policy** is set through the server's API for now. The [admin guide's Podcasts page](https://docs.audiosilo.app/users/admin/podcasts) has the calls.
 - **Limits:** up to five episodes on their way per listener.
-- **Not yet:** podcasts in Kids mode, and casting an episode. Downloading episodes to your phone came in 2.7.0: see [Download podcast episodes and listen offline](/blog/download-podcast-episodes/).
+- **Not yet:** podcasts in Kids mode, and casting an episode. Downloading episodes to your phone came in 2.7.0. See [Download podcast episodes and listen offline](/blog/download-podcast-episodes/).
 
 ## More
 

@@ -43,7 +43,7 @@ We tested the Wear OS app on the Wear OS emulator. It hasn't run on a real watch
 The Wear OS app is coming to Google Play, where it is reviewed apart from the phone app. Until it is there, install it from GitHub:
 
 - [The app's GitHub release](https://github.com/KodeStar/audiosilo-frontend/releases/tag/v2.7.0) has the watch app as `AudioSilo-wear-2.7.0.apk`, beside the phone's `AudioSilo-2.7.0.apk`.
-- Install the phone app from the same release. The phone and the watch only talk to each other when both apps come from the same place.
+- Install the phone app from the same release (see [Good to know](#good-to-know)).
 - Installing the watch APK needs a computer with `adb`.
 
 Once the Wear OS app is on Google Play, **Install on watch** on the phone's **Wear OS watch** card opens it there.

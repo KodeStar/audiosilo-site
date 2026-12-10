@@ -34,8 +34,8 @@ export const APPLE_WATCH_LIVE = true
  * The Wear OS app is on Google Play: it ships with Android app 2.7.0 as its own
  * listing on the Wear OS track, reviewed apart from the phone app. Flip it only
  * once the owner has seen it live on Play (there is no lookup to check). False
- * (since 2.7.0 came out on 2026-12-10) words it as out as an APK on the GitHub
- * app release, with Google Play to follow.
+ * words it as out as an APK on the GitHub app release, with Google Play to
+ * follow.
  */
 export const WEAR_OS_LIVE = false
 
@@ -60,7 +60,7 @@ const WATCH_NOW = APPLE_WATCH_LIVE && WEAR_OS_LIVE
 
 /** The watch still to come, as a closing sentence (empty once both are live). */
 const WATCH_COMING = APPLE_WATCH_LIVE && !WEAR_OS_LIVE
-  ? ' The same works on a Wear OS watch (Wear OS 3 or later) with Android app 2.7, set up from your Android phone. The watch app is on GitHub as an APK now, and is coming to Google Play.'
+  ? ` The same works on a Wear OS watch, set up from your Android phone (${WEAR_OS_NEEDS}). The watch app is on GitHub as an APK now, and is coming to Google Play.`
   : WEAR_OS_LIVE && !APPLE_WATCH_LIVE
     ? ' Coming to the iPhone app: the same on Apple Watch.'
     : ''

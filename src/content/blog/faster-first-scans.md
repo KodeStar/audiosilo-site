@@ -53,7 +53,7 @@ On the test library, every duration, chapter start and end, title and tag matche
 
 To check your version, run `ffprobe -version` or look at the ffprobe row on **Health > System** in the admin console. The server's start-up log also says whether the faster reading is on ("in-process probe on") or off.
 
-In 2.5.1, ffprobe was still needed for the files the server leaves to it. From server 2.7.0, a scan also runs with no ffprobe at all: the server reads most files itself, and lists a file it can't read in **Health**.
+In 2.5.1, ffprobe was still needed for the files the server leaves to it. From server 2.7.0, a scan also runs with no ffprobe at all. The server reads most files itself, and lists a file it can't read in **Health**.
 
 ## The numbers
 
