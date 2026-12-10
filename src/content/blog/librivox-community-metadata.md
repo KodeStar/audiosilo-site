@@ -3,7 +3,7 @@ title: LibriVox joins AudioSilo's community metadata
 description: LibriVox recordings, readers and sections now join AudioSilo's community database. What server owners can use today, and which player features are planned.
 kind: feature
 published: 2026-11-07
-updated: 2026-11-10
+updated: 2026-12-10
 verified: 2026-11-07
 appliesTo: Community metadata; Server 2.6.0
 tags: [librivox, metadata, matching, community]
@@ -25,6 +25,8 @@ related:
   - m4b-vs-mp3-audiobooks
   - organize-audiobook-folders
 revisions:
+  - date: 2026-12-10
+    note: "Add from LibriVox and the Also free on LibriVox link shipped in 2.7.0; moved them out of the plans."
   - date: 2026-11-10
     note: "Rewritten to be shorter and easier to read. No facts changed."
 ---
@@ -92,12 +94,15 @@ AudioSilo normally keeps imports into the community database bounded. Its [licen
 
 The metadata API can search for works with LibriVox recordings, look up a project number, or serve a LibriVox-shaped feed. The [API reference](https://docs.audiosilo.app/developers/meta/api) documents the fields, the differences from LibriVox's feed and the request limits. For a whole copy, use the [published data download](https://github.com/KodeStar/audiosilo-meta/releases) rather than paging through the API.
 
+## In AudioSilo 2.7.0
+
+An admin can now add a LibriVox recording to a library from AudioSilo, with a Bridge downloading the files. A book matched to a LibriVox recording shows **Also free on LibriVox** on its page. See [Add free LibriVox audiobooks to your library](/blog/add-books-from-librivox/).
+
 ## What is planned next
 
 These are plans, with no promised delivery date:
 
 - **Daily LibriVox updates.** Today's LibriVox records come from the October snapshot and reviewed follow-up imports.
-- **In v2.7.0:** an **Also free on LibriVox** link on a book, and an **Add from LibriVox** action, with the Bridge downloading the files into a library.
 - **Later:** listening to LibriVox in a standalone player without an AudioSilo server, subject to that player's validation work.
 
 The recordings exist because LibriVox's volunteers give their time to reading, checking and coordinating them. Thank you to all of them. You can [listen and find out about volunteering at LibriVox](https://librivox.org/pages/about-librivox/). To store and play its downloads, see [organising audiobook folders](/blog/organize-audiobook-folders/) and [M4B vs MP3](/blog/m4b-vs-mp3-audiobooks/).

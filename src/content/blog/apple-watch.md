@@ -3,7 +3,7 @@ title: "AudioSilo on Apple Watch: leave the phone at home, take a book with you"
 description: "AudioSilo's Apple Watch app plays books downloaded to the watch, signs in from your iPhone and syncs your listening with your server."
 kind: feature
 published: 2026-11-08
-updated: 2026-11-10
+updated: 2026-12-10
 verified: 2026-11-08
 appliesTo: Server 2.6.0 with ffmpeg, iPhone app 2.6.0, watchOS 11
 tags: [apple-watch, player, offline, downloads, sync]
@@ -22,11 +22,14 @@ covers:
   - docs:/users/getting-started/remote-access
 related:
   - wear-os
+  - server-2-7
   - server-2-6
   - listening-sync
   - listen-away-from-home
   - pair-your-phone
 revisions:
+  - date: 2026-12-10
+    note: "Added Original quality, new in iPhone app 2.7.0, and a link to the Wear OS app that came with Android app 2.7.0."
   - date: 2026-11-10
     note: "Rewritten to be shorter and easier to read. No facts changed."
 ---
@@ -55,6 +58,8 @@ The watch has its own sign-in and talks to your server directly. Setting it up o
 1. On your iPhone, choose **Send to watch** in a book's menu or under **More** on its page. Or, on the watch, open **Continue listening** and choose **Download** beside a book you've started.
 2. Open AudioSilo on the watch. That's when preparing and downloading start.
 3. Wait until the book shows under **On this watch**, with its size, before you set out.
+
+From iPhone app 2.7.0, a book whose every part is AAC (M4B, M4A or MP4) can go in **Original quality** instead of the watch copy. Your iPhone shows both sizes and asks. See [Watch copy or original quality](https://docs.audiosilo.app/users/listening/apple-watch#watch-copy-or-original-quality).
 
 The first time a watch asks for a book, the server makes the watch's copy: about 430 MB for a 20-hour book. A long one can take a while. It carries on with your wrist down, and the watch checks on it whenever the app is open. A book sent while the watch app is closed can take a few minutes to arrive.
 
@@ -89,7 +94,7 @@ It doesn't have:
 - bookmarks, notes, the ebook, read-along or casting (these stay on your other devices)
 - languages other than English, for now
 
-Kids' accounts and demos don't offer it. There's no Wear OS app.
+Kids' accounts and demos don't offer it. For a Wear OS watch, see [AudioSilo on Wear OS](/blog/wear-os/).
 
 ## Good to know: connecting
 

@@ -49,6 +49,8 @@ covers:
   - docs:/users/getting-started/organizing-your-library
   - docs:/users/getting-started/quickstart-docker
   - docs:/users/getting-started/running-a-bridge
+supersededBy: server-2-7
+supersededNote: Server 2.7 is out, with books that match themselves, free LibriVox books, single sign-on, a Wear OS app and offline podcast episodes. Everything below still applies.
 related:
   - apple-watch
   - upcoming-releases

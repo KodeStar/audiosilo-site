@@ -2,9 +2,9 @@
 title: "The player saves once a minute in the background, and stops redrawing off screen"
 description: "In AudioSilo 2.7, a phone in your pocket sends your place once a minute, not every 15 seconds. In our test that used about a quarter of the mobile data."
 kind: feature
-published: 2026-11-11
-verified: 2026-11-11
-appliesTo: App 2.7.0 and the web player in server 2.7.0 (not released yet)
+published: 2026-12-10
+verified: 2026-12-10
+appliesTo: App 2.7.0 and the web player in server 2.7.0
 tags: [player, sync, battery, mobile-data, downloads]
 covers:
   - app:playback
@@ -22,11 +22,11 @@ covers:
   - docs:/developers/frontend/playback
   - docs:/developers/frontend/state-and-data
 related:
+  - server-2-7
   - listening-sync
   - audiobook-progress-not-syncing
   - one-tab-plays-at-a-time
   - player-tips
-draft: true
 ---
 
 When the app is in the background, or the book is downloaded, AudioSilo 2.7.0 sends your place to the server once a minute instead of every 15 seconds. The device still keeps its own record every 15 seconds, and the slower send loses no listening. And with the screen off, the player no longer redraws its seek bar and times every second.
@@ -92,8 +92,6 @@ Everything that does not depend on the screen carries on as before:
 
 ## Good to know
 
-<!-- Remove this item if audiosilo-server#364 (a wider playing window on the server) ships in 2.7.0. -->
-- The server counts a player as playing for a minute after its last save. So while a player saves once a minute, the admin console and **Listening in the house** may show it as paused for a moment before its next save arrives.
 - On Android, a share sheet or a permission dialog counts as the background. The seek bar holds still behind it and catches up when you return.
 - Casting a downloaded book with the app in front keeps the 15-second pace, because the Cast device streams from the server.
 
