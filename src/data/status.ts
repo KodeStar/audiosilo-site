@@ -87,7 +87,7 @@ export const WATCH_POINTS: string[] = APPLE_WATCH_LIVE && WEAR_OS_LIVE
       ? ['A Wear OS app that plays downloaded books with your Android phone left at home']
       : []
 
-/** Latest server release, the fallback when the live GitHub lookup fails. The app shares it, so ApkNote names the phone APK from it. */
+/** Latest server release, the fallback when the live GitHub lookup fails. */
 export const SERVER_VERSION = 'v2.6.0'
 
 /** The native apps' platforms, for "the iPhone and iPad app" or "on iPhone and iPad". */
