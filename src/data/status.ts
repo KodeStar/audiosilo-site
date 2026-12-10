@@ -60,7 +60,7 @@ const WATCH_NOW = APPLE_WATCH_LIVE && WEAR_OS_LIVE
 
 /** The watch still to come, as a closing sentence (empty once both are live). */
 const WATCH_COMING = APPLE_WATCH_LIVE && !WEAR_OS_LIVE
-  ? ` The same works on a Wear OS watch, set up from your Android phone (${WEAR_OS_NEEDS}). The watch app is on GitHub as an APK now, and is coming to Google Play.`
+  ? ` The same works on a Wear OS watch, set up from your Android phone (${WEAR_OS_NEEDS}). For now, install both the Wear OS app and the Android app from their APKs on GitHub. The Wear OS app is coming to Google Play.`
   : WEAR_OS_LIVE && !APPLE_WATCH_LIVE
     ? ' Coming to the iPhone app: the same on Apple Watch.'
     : ''
