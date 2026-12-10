@@ -7,33 +7,15 @@ import {
   SYNOLOGY_DOCS_URL,
   UNRAID_DOCS_URL,
 } from '@/data/links'
+import { composeRun, composeYaml } from '@/data/install'
 import DocsLayout from '../../layouts/DocsLayout.astro'
 import CodeBlock from '../../components/CodeBlock.astro'
-
-const compose = `services:
-  audiosilo:
-    image: ghcr.io/kodestar/audiosilo-server:latest
-    restart: unless-stopped
-    ports:
-      - "8080:8080"
-    volumes:
-      - ./data:/data            # db, config, certs (first run prints admin creds once)
-      - /srv/audiobooks:/library:ro
-    environment:
-      PUID: "1000"              # owner of ./data (Unraid: 99, Synology: usually 1026)
-      PGID: "1000"              # group of ./data (Unraid: 100, Synology: usually 100)
-      AUDIOSILO_WEB_DIR: /app/web
-      # AUDIOSILO_PUBLIC_URL: "https://books.example.com"  # used in QR/invite links`
-
-const up = `mkdir -p data              # create the data folder first
-docker compose up -d
-docker compose logs        # first run prints the admin password + auth code ONCE`
 
 const binary = `# Choose the admin password in your browser instead of reading it from the log:
 ./audiosilo --setup --data ./data
 
 # Or run headless - it auto-creates an admin and prints the password + auth code once:
-AUDIOSILO_TLS_MODE=off ./audiosilo --data ./data`
+./audiosilo --data ./data`
 
 const update = `docker compose pull && docker compose up -d`
 ---
@@ -62,12 +44,12 @@ const update = `docker compose pull && docker compose up -d`
     Make a folder for AudioSilo with a <code>docker-compose.yml</code> in it, mounting your audiobooks
     read-only and persisting <code>/data</code>:
   </p>
-  <CodeBlock filename="docker-compose.yml" code={compose} />
+  <CodeBlock filename="docker-compose.yml" code={composeYaml} />
   <p>
     Create the <code>data</code> folder before the first start, then start it and read the logs to grab
     your one-time admin credentials:
   </p>
-  <CodeBlock code={up} />
+  <CodeBlock code={composeRun} />
   <p>
     Set <code>PUID</code>/<code>PGID</code> to the user and group that own the data folder. The server
     runs as that user, and it must be able to read and write the folder.
