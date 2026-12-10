@@ -54,18 +54,19 @@ Make a folder for AudioSilo with a <code>docker-compose.yml</code> in it, mounti
     ports:
       - &quot;8080:8080&quot;
     volumes:
-      - ./data:/data            # db, config, certs (first run prints admin creds once)
-      - /srv/audiobooks:/library:ro
+      - ./data:/data                  # database, config, certificates
+      - /srv/audiobooks:/library:ro   # your books, mounted read-only
     environment:
-      PUID: &quot;1000&quot;              # owner of ./data (Unraid: 99, Synology: usually 1026)
-      PGID: &quot;1000&quot;              # group of ./data (Unraid: 100, Synology: usually 100)
-      AUDIOSILO_WEB_DIR: /app/web
-      # AUDIOSILO_PUBLIC_URL: &quot;https://books.example.com&quot;  # used in QR/invite links</code></pre> </div>  <script type="module">document.querySelectorAll(".code-block .copy-btn").forEach(e=>{e.dataset.ready||(e.dataset.ready="true",e.addEventListener("click",()=>{const o=e.closest(".code-block")?.querySelector("code")?.textContent??"",t=e.querySelector(".copy-label");navigator.clipboard.writeText(o).then(()=>{t&&(t.textContent="Copied",window.setTimeout(()=>t.textContent="Copy",1600))}).catch(()=>{})}))});</script> <p>
+      PUID: &quot;1000&quot;                    # owner of ./data (Unraid: 99, Synology: usually 1026)
+      PGID: &quot;1000&quot;                    # group of ./data (Unraid: 100, Synology: usually 100)
+      # AUDIOSILO_PUBLIC_URL: &quot;https://books.example.com&quot;  # used in QR/invite links
+      # AUDIOSILO_TLS_MODE: &quot;off&quot;     # only behind a TLS-terminating reverse proxy
+      AUDIOSILO_WEB_DIR: /app/web</code></pre> </div>  <script type="module">document.querySelectorAll(".code-block .copy-btn").forEach(e=>{e.dataset.ready||(e.dataset.ready="true",e.addEventListener("click",()=>{const o=e.closest(".code-block")?.querySelector("code")?.textContent??"",t=e.querySelector(".copy-label");navigator.clipboard.writeText(o).then(()=>{t&&(t.textContent="Copied",window.setTimeout(()=>t.textContent="Copy",1600))}).catch(()=>{})}))});</script> <p>
 Create the <code>data</code> folder before the first start, then start it and read the logs to grab
     your one-time admin credentials:
-</p> <div class="code-block not-prose my-5 overflow-hidden rounded-2xl bg-muted/80 shadow-[inset_0_0_0_1px_var(--border)]" data-astro-cid-jgrc2lfe> <div class="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5" data-astro-cid-jgrc2lfe> <span class="flex min-w-0 items-center gap-2 font-mono text-xs text-muted-foreground" data-astro-cid-jgrc2lfe> <span class="flex gap-1" aria-hidden="true" data-astro-cid-jgrc2lfe><i class="size-2 rounded-full bg-border-strong" data-astro-cid-jgrc2lfe></i><i class="size-2 rounded-full bg-border-strong" data-astro-cid-jgrc2lfe></i><i class="size-2 rounded-full bg-border-strong" data-astro-cid-jgrc2lfe></i></span> <span class="truncate" data-astro-cid-jgrc2lfe>Terminal</span> </span> <button type="button" class="copy-btn inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground" aria-label="Copy code to clipboard" data-astro-cid-jgrc2lfe> <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-jgrc2lfe><rect x="9" y="9" width="12" height="12" rx="2" data-astro-cid-jgrc2lfe></rect><path d="M5 15V5a2 2 0 0 1 2-2h10" data-astro-cid-jgrc2lfe></path></svg> <span class="copy-label" data-astro-cid-jgrc2lfe>Copy</span> </button> </div> <pre class="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-foreground sm:p-5" data-astro-cid-jgrc2lfe><code data-astro-cid-jgrc2lfe>mkdir -p data              # create the data folder first
+</p> <div class="code-block not-prose my-5 overflow-hidden rounded-2xl bg-muted/80 shadow-[inset_0_0_0_1px_var(--border)]" data-astro-cid-jgrc2lfe> <div class="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5" data-astro-cid-jgrc2lfe> <span class="flex min-w-0 items-center gap-2 font-mono text-xs text-muted-foreground" data-astro-cid-jgrc2lfe> <span class="flex gap-1" aria-hidden="true" data-astro-cid-jgrc2lfe><i class="size-2 rounded-full bg-border-strong" data-astro-cid-jgrc2lfe></i><i class="size-2 rounded-full bg-border-strong" data-astro-cid-jgrc2lfe></i><i class="size-2 rounded-full bg-border-strong" data-astro-cid-jgrc2lfe></i></span> <span class="truncate" data-astro-cid-jgrc2lfe>Terminal</span> </span> <button type="button" class="copy-btn inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground" aria-label="Copy code to clipboard" data-astro-cid-jgrc2lfe> <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-jgrc2lfe><rect x="9" y="9" width="12" height="12" rx="2" data-astro-cid-jgrc2lfe></rect><path d="M5 15V5a2 2 0 0 1 2-2h10" data-astro-cid-jgrc2lfe></path></svg> <span class="copy-label" data-astro-cid-jgrc2lfe>Copy</span> </button> </div> <pre class="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-foreground sm:p-5" data-astro-cid-jgrc2lfe><code data-astro-cid-jgrc2lfe>mkdir -p data           # create the data folder first
 docker compose up -d
-docker compose logs        # first run prints the admin password + auth code ONCE</code></pre> </div>   <p>
+docker compose logs     # the admin password and auth code, shown once</code></pre> </div>   <p>
 Set <code>PUID</code>/<code>PGID</code> to the user and group that own the data folder. The server
     runs as that user, and it must be able to read and write the folder.
 </p> <ul> <li>Linux: your <code>id -u</code>/<code>id -g</code>.</li> <li>Unraid: <code>99</code>/<code>100</code>.</li> <li>
@@ -103,7 +104,7 @@ Download the archive for your OS/arch from the
 ./audiosilo --setup --data ./data
 
 # Or run headless - it auto-creates an admin and prints the password + auth code once:
-AUDIOSILO_TLS_MODE=off ./audiosilo --data ./data</code></pre> </div>   <p>
+./audiosilo --data ./data</code></pre> </div>   <p>
 The <code>--data</code> directory holds the config, database and certs. The web player is embedded
     in the binary, so <code>/web</code> just works.
 </p> <h2>After it's running</h2> <p>
