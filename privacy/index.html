@@ -95,7 +95,8 @@ AudioSilo contains <strong class="font-semibold text-foreground">no</strong> ana
 </p> <h2 class="mt-14 mb-4 font-display text-[1.625rem] font-bold tracking-[-0.03em]">Community metadata</h2> <p class="mb-4 leading-relaxed text-foreground/85">
 An AudioSilo server can look its books up in the community metadata database at
         meta.audiosilo.app (on by default; the server's administrator can turn it off). The app never
-        talks to it; the server does. To look a book up the server sends the book's ASIN or ISBN, never a
+        talks to it; the server does. To look a book up the server sends the book's ASIN, ISBN or
+        LibriVox id, or the community entry an administrator matched it to, never a
         file path or who is listening. Match sends a little more (title, author, series, length,
         narrators, language, any ASIN or ISBN in the book's tags, anything the administrator types and
         up to three folder or file names), and only when an administrator opens Match or runs it on the
