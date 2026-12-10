@@ -15,7 +15,7 @@ const binary = `# Choose the admin password in your browser instead of reading i
 ./audiosilo --setup --data ./data
 
 # Or run headless - it auto-creates an admin and prints the password + auth code once:
-AUDIOSILO_TLS_MODE=off ./audiosilo --data ./data`
+./audiosilo --data ./data`
 
 const update = `docker compose pull && docker compose up -d`
 ---
