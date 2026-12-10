@@ -2,9 +2,9 @@
 title: "Running AudioSilo on a NAS or behind a sign-in proxy"
 description: "In AudioSilo 2.7, a folder the server can't use is named in the log with the fix, a new guide covers Synology, and the apps can send the headers a sign-in proxy checks."
 kind: feature
-published: 2026-11-14
-verified: 2026-11-14
-appliesTo: Server 2.7.0 and the iOS and Android apps 2.7.0 (not released yet)
+published: 2026-12-10
+verified: 2026-12-10
+appliesTo: Server 2.7.0 and the iOS and Android apps 2.7.0
 tags: [docker, nas, synology, permissions, setup, remote-access, reverse-proxy]
 covers:
   - server:install
@@ -23,10 +23,10 @@ covers:
   - docs:/users/listening/account
   - docs:/users/getting-started/first-run
 related:
+  - server-2-7
   - audiobooks-on-unraid
   - listen-away-from-home
   - audiosilo-with-caddy
-draft: true
 ---
 
 Two changes in AudioSilo 2.7 are for servers on a NAS or behind a sign-in proxy. On a NAS, a folder the server can't use is now named in the log, with the user the server runs as and how to fix it. Behind a sign-in proxy such as Cloudflare Access, Authentik or Authelia, the iOS and Android apps can now send the headers the proxy checks.
@@ -40,28 +40,25 @@ The server runs as the user and group in `PUID` and `PGID`. It needs read and wr
 The container's log then says what is wrong and what to set:
 
 ```text
-audiosilo: WARNING: the server can't write to /data: it runs as user 1000:1000 and the folder belongs to 1026:100.
-audiosilo:   Changing its owner to 1000:1000 failed (a NAS share with ACLs or a read-only mount refuses it).
-audiosilo:   Fix: set PUID=1026 and PGID=100 (the folder's owner) on the container, or give user 1000:1000 read and write access to the folder on the host.
-error: the data folder isn't usable: the server can't write to /data: permission denied. The server runs as user 1000:1000 and the folder belongs to 1026:100. Set PUID=1026 and PGID=100 (the folder's owner) on the container, or give user 1000:1000 read and write access to the folder.
+audiosilo: WARNING: the server can't write to /data: permission denied. The server runs as user 1000:1000 and the folder belongs to 1026:100. Set PUID=1026 and PGID=100 (the folder's owner) on the container, or give user 1000:1000 read and write access to the folder. Changing its owner to 1000:1000 failed.
 ```
 
-The last line is the server stopping, so the container restarts and stops again. Do what the **Fix** line says. Either:
+If the server then reports `the data folder isn't usable`, it can't start until you fix that folder. Do what the warning says. Either:
 
 - Set `PUID` and `PGID` to the owner the log names (here `1026` and `100`), then recreate the container.
-- Give the user the log names access to the folder on the host.
+- Give the user the log names read and write access to the folder on the host.
 
 The same warning can name other folders. What happens then depends on the folder:
 
 | Folder | What you see |
 |---|---|
-| The data folder | The server stops, as above. |
-| The backups folder in `AUDIOSILO_BACKUP_DIR` | The server starts, and its log warns `backups will fail`. Once a backup fails, the Backups notice in the console says why. |
+| The data folder | The server can't start until you fix it, as above. |
+| The backups folder | The server starts, and backups are unavailable until you fix it. |
 | A books folder | The warning ends with `Until then, a library in that folder shows as offline.` The library shows **Folder unavailable** in the console. After the fix, press **Retry** on the library. |
 
 Before 2.7.0, a backup into a folder the server couldn't write to was reported only as failed. A books folder the server could reach but not list was scanned as fine, with no books in it.
 
-A share that doesn't answer is a different problem. The log then says `audiosilo: WARNING: /library didn't answer within 5 seconds: a network share that is slow, or whose server is gone.` Check that the share is mounted on the host.
+A share that doesn't answer is a different problem. The log then says `audiosilo: WARNING: /library didn't answer within 5s. Check the network share.` Check that the share is online and mounted on the host.
 
 ## Install on a Synology NAS
 
@@ -98,8 +95,7 @@ To change them later, open the **Proxy headers** card on the account page. It li
 - **Redirects:** when the proxy or the server redirects a request to another address, the Android app sends the headers on to that address. Only let the proxy redirect to addresses you'd trust with them.
 - **Some header names are the app's own**, such as `Authorization`, `Cookie` and `Host`, and the app refuses them. So a proxy that asks for basic auth can't sit in front of AudioSilo.
 - **Create the data folder before the first start**, on any Docker host. Otherwise Docker creates it as root, and the container has to change its owner, which a NAS share can refuse.
-- **Run the container with `user:` instead of `PUID` and `PGID`?** Then the **Fix** line says to run it as the folder's owner, for example `user: "1026:100"`.
-- **Links in Set up your server now open their page.** **Open the import** and a bookmark to another console page open that page, instead of starting setup again.
+- **Run the container with `user:` instead of `PUID` and `PGID`?** Change that setting to the folder's owner instead, for example `user: "1026:100"`.
 
 ## More
 

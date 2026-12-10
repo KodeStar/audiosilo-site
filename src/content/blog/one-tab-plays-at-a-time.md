@@ -2,9 +2,9 @@
 title: "The web player: one tab plays at a time, and tabs on one book share its place"
 description: "In AudioSilo 2.7, playing in a second browser tab pauses the first. Your listening counts once, and with one book in both, the tab you go back to picks up where the other stopped."
 kind: feature
-published: 2026-11-11
-verified: 2026-11-11
-appliesTo: Server 2.7.0 with its bundled web player (not released yet)
+published: 2026-12-10
+verified: 2026-12-10
+appliesTo: Server 2.7.0 with its bundled web player
 tags: [player, web, sync, history]
 covers:
   - server:web_player
@@ -17,10 +17,10 @@ covers:
   - docs:/developers/frontend/playback
   - docs:/developers/frontend/offline
 related:
+  - server-2-7
   - listening-sync
   - audiobook-progress-not-syncing
   - player-tips
-draft: true
 ---
 
 In the web player, only one tab plays at a time. Press play in a second tab and the first one pauses and says **Playing in another tab**. With the same book in both tabs, the tab you go back to carries on from where the other one got to.

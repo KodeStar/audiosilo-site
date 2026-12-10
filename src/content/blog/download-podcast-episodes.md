@@ -2,9 +2,9 @@
 title: "Download podcast episodes and listen offline"
 description: "In AudioSilo 2.7, you can download a podcast episode to your phone, tablet or browser, like a book. It plays with no connection to your server."
 kind: feature
-published: 2026-11-12
-verified: 2026-11-12
-appliesTo: App 2.7.0 and the web player in server 2.7.0 (not released yet)
+published: 2026-12-10
+verified: 2026-12-10
+appliesTo: App 2.7.0 and the web player in server 2.7.0
 tags: [podcasts, downloads, offline, player]
 covers:
   - app:podcasts
@@ -21,9 +21,9 @@ covers:
   - docs:/developers/frontend/podcasts
   - docs:/developers/frontend/offline
 related:
+  - server-2-7
   - podcasts
   - move-podcasts-with-opml
-draft: true
 ---
 
 You can now download a podcast episode for offline listening, the same way as a book. A downloaded episode plays from your device with no connection to your server. This works in the iOS and Android apps and in the web player.
@@ -74,7 +74,7 @@ The apps start **Automatic downloads** at **On Wi-Fi** and the web player at **N
 - **Downloads belong to each device.** An episode on your phone isn't on your tablet.
 - **In the car**, the **Downloads** tab lists your downloaded episodes beside your books.
 - **The server's copy is separate.** If your admin's retention rules delete an episode from the server, your downloaded copy stays on your device.
-- **Still no casting, Apple Watch or kids mode** for episodes, downloaded or not.
+- **Still no casting, watches or kids mode** for episodes, downloaded or not. An episode can't be sent to an Apple Watch or a Wear OS watch.
 - **No automatic copies of new episodes yet.** AudioSilo doesn't keep the latest episodes of the shows you follow on your device. Download each one by hand, or turn on the setting above.
 
 ## More

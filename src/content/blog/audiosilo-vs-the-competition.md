@@ -3,7 +3,7 @@ title: "AudioSilo vs the competition: matching, first scans and everyday feature
 description: "AudioSilo, Audiobookshelf, BookOrbit and Grimmory compared on first scans, matching, memory, CPU and the features that help you choose."
 kind: guide
 published: 2026-11-07
-updated: 2026-12-04
+updated: 2026-12-10
 verified: 2026-11-09
 appliesTo: "AudioSilo 2.6.0 and 2.5.1; Audiobookshelf 2.37.2 (2.35.1 in the published matching); BookOrbit 3.6.0; Grimmory 3.5.0. Published matching covers AudioSilo 2.6.0 (LibraForge, 8 November 2026). AudioSilo single sign-on from 2.7.0."
 tags: [comparison, audiobookshelf, bookorbit, grimmory, metadata, benchmarks]
@@ -26,6 +26,8 @@ related:
   - self-hosted-audiobook-server
 glance: competition
 revisions:
+  - date: 2026-12-10
+    note: "A Wear OS app came with Android app 2.7.0."
   - date: 2026-12-04
     note: "Updated the single sign-on comparison for AudioSilo 2.7.0."
   - date: 2026-11-10
@@ -156,7 +158,7 @@ Already on Audiobookshelf? Trying AudioSilo needn't mean moving your files first
 ## Good to know
 
 - **Following the narration** works in the web player bundled with the server and in app 2.6.0: on the App Store for iPhone and iPad, and on Android from [the APK on GitHub](https://docs.audiosilo.app/users/listening/mobile-apps#android-without-google-play) until it reaches Google Play. [Creating the alignment needs a Bridge that can write to the library](https://github.com/KodeStar/audiosilo-docs/blob/cfa9fc51d45132f9deeb8bbc5342c651b5fa8baf/docs-users/admin/making-read-along.md). Budget separately for alignment and any speech-recognition jobs or models.
-- **[Apple Watch](https://github.com/KodeStar/audiosilo-docs/blob/cfa9fc51d45132f9deeb8bbc5342c651b5fa8baf/docs-users/listening/apple-watch.md)** comes with iPhone app 2.6.0. It excludes podcasts, and there is no Wear OS app.
+- **[Apple Watch](https://github.com/KodeStar/audiosilo-docs/blob/cfa9fc51d45132f9deeb8bbc5342c651b5fa8baf/docs-users/listening/apple-watch.md)** comes with iPhone app 2.6.0. It excludes podcasts. A Wear OS app followed with Android app 2.7.0, tested on the Wear OS emulator.
 - **An earlier LibraForge capture**, on 6 November, scored every tool on all 4,044 books and included AudioSilo 2.5.1, which held 966 for review. That row is no longer published and its basis differs, so we don't compare the two.
 
 ## How we measured

@@ -3,7 +3,7 @@ title: "First scans many times faster in AudioSilo Server 2.5.1"
 description: Server 2.5.1 reads most audio files itself during a scan instead of starting ffprobe for each one. A 1,165-book library went from 198 seconds to 7.5.
 kind: feature
 published: 2026-10-30
-updated: 2026-11-10
+updated: 2026-12-10
 verified: 2026-10-30
 appliesTo: Server 2.5.1 with FFmpeg 7.1 or 8.1
 tags: [performance, library, self-hosting, ffmpeg]
@@ -20,6 +20,8 @@ related:
   - organize-audiobook-folders
 draft: false
 revisions:
+  - date: 2026-12-10
+    note: "From server 2.7.0, a scan runs with no ffprobe at all."
   - date: 2026-11-10
     note: "Rewritten to be shorter and easier to read. No facts changed."
 ---
@@ -51,7 +53,7 @@ On the test library, every duration, chapter start and end, title and tag matche
 
 To check your version, run `ffprobe -version` or look at the ffprobe row on **Health > System** in the admin console. The server's start-up log also says whether the faster reading is on ("in-process probe on") or off.
 
-ffprobe is still needed either way, for the files the server leaves to it.
+In 2.5.1, ffprobe was still needed for the files the server leaves to it. From server 2.7.0, a scan also runs with no ffprobe at all: the server reads most files itself, and lists a file it can't read in **Health**.
 
 ## The numbers
 

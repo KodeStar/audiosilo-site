@@ -3,7 +3,7 @@ title: "Podcasts in AudioSilo: your shows beside your books"
 description: Podcasts on your own server. A Bridge downloads the episodes, the server stays read-only, and the player finds shows, imports your list and plays any episode on demand.
 kind: feature
 published: 2026-10-24
-updated: 2026-11-10
+updated: 2026-12-10
 verified: 2026-10-28
 appliesTo: Server 2.4.0 with Bridge 0.3.0, app 2.4.0
 tags: [podcasts, bridge, player, admin]
@@ -30,6 +30,8 @@ related:
   - server-2-4
   - move-podcasts-with-opml
 revisions:
+  - date: 2026-12-10
+    note: "Downloading episodes to your device came in 2.7.0; the post now links to it."
   - date: 2026-11-10
     note: "Rewritten to be shorter and easier to read. No facts changed."
   - date: 2026-10-28
@@ -102,7 +104,7 @@ Press **Play** on an episode that **Plays on demand**. The player shows **Gettin
 - **Check for new episodes**, on a show you follow, asks the server to look now (once a minute per show). From server 2.5.0 it waits for the check, then shows what's new.
 - **Show policy** is set through the server's API for now. The [admin guide's Podcasts page](https://docs.audiosilo.app/users/admin/podcasts) has the calls.
 - **Limits:** up to five episodes on their way per listener.
-- **Not yet:** downloading episodes to your phone, podcasts in Kids mode, and casting an episode.
+- **Not yet:** podcasts in Kids mode, and casting an episode. Downloading episodes to your phone came in 2.7.0: see [Download podcast episodes and listen offline](/blog/download-podcast-episodes/).
 
 ## More
 

@@ -34,7 +34,8 @@ export const APPLE_WATCH_LIVE = true
  * The Wear OS app is on Google Play: it ships with Android app 2.7.0 as its own
  * listing on the Wear OS track, reviewed apart from the phone app. Flip it only
  * once the owner has seen it live on Play (there is no lookup to check). False
- * words it as coming in the 2.7 app update.
+ * (since 2.7.0 came out on 2026-12-10) words it as out as an APK on the GitHub
+ * app release, with Google Play to follow.
  */
 export const WEAR_OS_LIVE = false
 
@@ -59,7 +60,7 @@ const WATCH_NOW = APPLE_WATCH_LIVE && WEAR_OS_LIVE
 
 /** The watch still to come, as a closing sentence (empty once both are live). */
 const WATCH_COMING = APPLE_WATCH_LIVE && !WEAR_OS_LIVE
-  ? ' Coming in the 2.7 app update: the same on a Wear OS watch (Wear OS 3 or later), set up from your Android phone.'
+  ? ' The same works on a Wear OS watch (Wear OS 3 or later) with Android app 2.7, set up from your Android phone. The watch app is on GitHub as an APK now, and is coming to Google Play.'
   : WEAR_OS_LIVE && !APPLE_WATCH_LIVE
     ? ' Coming to the iPhone app: the same on Apple Watch.'
     : ''
@@ -82,13 +83,13 @@ export const WATCH_DOWNLOAD = APPLE_WATCH_LIVE && WEAR_OS_LIVE
 export const WATCH_POINTS: string[] = APPLE_WATCH_LIVE && WEAR_OS_LIVE
   ? ['A watch app for Apple Watch and Wear OS that plays downloaded books with your phone left at home']
   : APPLE_WATCH_LIVE
-    ? ['An Apple Watch app that plays downloaded books with your iPhone left at home, with Wear OS coming in the 2.7 app update']
+    ? ['An Apple Watch app that plays downloaded books with your iPhone left at home, and a Wear OS app on GitHub now, coming to Google Play']
     : WEAR_OS_LIVE
       ? ['A Wear OS app that plays downloaded books with your Android phone left at home']
       : []
 
 /** Latest server release, the fallback when the live GitHub lookup fails. */
-export const SERVER_VERSION = 'v2.6.0'
+export const SERVER_VERSION = 'v2.7.0'
 
 /** The native apps' platforms, for "the iPhone and iPad app" or "on iPhone and iPad". */
 export const APP_PLATFORMS = ANDROID_LIVE ? 'iPhone, iPad and Android' : 'iPhone and iPad'

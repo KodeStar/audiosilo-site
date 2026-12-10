@@ -2,9 +2,9 @@
 title: "AudioSilo on Wear OS: leave the phone at home, take a book with you"
 description: "In AudioSilo 2.7, a Wear OS watch plays books downloaded to it, sets up from your Android phone with nothing to type, and syncs your listening with your server."
 kind: feature
-published: 2026-11-12
-verified: 2026-11-12
-appliesTo: Android app 2.7.0 (not released yet), Wear OS 3, server 2.6 with ffmpeg
+published: 2026-12-10
+verified: 2026-12-10
+appliesTo: Android app 2.7.0 and its Wear OS app, Wear OS 3 or later, server 2.6 or later with ffmpeg
 tags: [wear-os, player, offline, downloads, sync]
 covers:
   - server:renditions
@@ -22,10 +22,10 @@ covers:
   - docs:/users/listening/mobile-apps
   - docs:/users/getting-started/remote-access
 related:
+  - server-2-7
   - apple-watch
   - listening-sync
   - listen-away-from-home
-draft: true
 ---
 
 AudioSilo 2.7 adds a Wear OS app. It plays books downloaded to the watch, so you can go out with headphones and leave your Android phone at home. Your phone sets the watch up and sends it books. The watch sends what you heard to your server.
@@ -38,14 +38,23 @@ We tested the Wear OS app on the Wear OS emulator. It hasn't run on a real watch
 - **A server on 2.6 or later, with ffmpeg**, which makes the smaller copy of each book a watch plays. The [Transcoding](https://docs.audiosilo.app/users/admin/server#transcoding) settings show whether yours has it.
 - Headphones, or the watch speaker.
 
+## Getting the app
+
+The Wear OS app is coming to Google Play, where it is reviewed apart from the phone app. Until it is there, install it from GitHub:
+
+- [The app's GitHub release](https://github.com/KodeStar/audiosilo-frontend/releases/tag/v2.7.0) has the watch app as `AudioSilo-wear-2.7.0.apk`, beside the phone's `AudioSilo-2.7.0.apk`.
+- Install the phone app from the same release. The phone and the watch only talk to each other when both apps come from the same place.
+- Installing the watch APK needs a computer with `adb`.
+
+Once the Wear OS app is on Google Play, **Install on watch** on the phone's **Wear OS watch** card opens it there.
+
 ## Setting it up
 
 To set up the watch, start on your phone.
 
 1. In AudioSilo on the phone, open your account page for the server.
-2. On the **Wear OS watch** card, tap **Install on watch**. Google Play opens on the watch at AudioSilo. Install it there.
-3. Back on the card, tap **Set up your watch**.
-4. Keep the watch close. It signs in by itself, with nothing to type.
+2. On the **Wear OS watch** card, tap **Set up your watch**.
+3. Keep the watch close. It signs in by itself, with nothing to type.
 
 The card now shows the account and how syncing is going.
 
@@ -96,7 +105,7 @@ Kids' accounts and demos don't offer it.
 
 ## Good to know
 
-- **[Install both apps from the same place.](https://docs.audiosilo.app/users/listening/wear-os#install-both-apps-from-the-same-place)** The phone and the watch only talk to each other when both apps come from Google Play, or both from GitHub. From 2.7.0, each GitHub app release has a watch APK beside the phone's. Installing it on a watch needs a computer with `adb`.
+- **[Install both apps from the same place.](https://docs.audiosilo.app/users/listening/wear-os#install-both-apps-from-the-same-place)** A phone app from GitHub talks only to the watch APK from GitHub, and a phone app from Google Play only to the Wear OS app from Google Play.
 - **At home with a [self-signed certificate](https://docs.audiosilo.app/users/listening/wear-os#a-self-signed-server),** the watch uses the server's plain HTTP home address. Set the watch up on the same network as the server.
 - **Away from home,** the watch needs an address with a certificate it trusts. Without one, it still plays its books anywhere, and syncs only at home.
 
