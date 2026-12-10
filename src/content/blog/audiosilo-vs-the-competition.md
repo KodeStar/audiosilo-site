@@ -3,9 +3,9 @@ title: "AudioSilo vs the competition: matching, first scans and everyday feature
 description: "AudioSilo, Audiobookshelf, BookOrbit and Grimmory compared on first scans, matching, memory, CPU and the features that help you choose."
 kind: guide
 published: 2026-11-07
-updated: 2026-11-10
+updated: 2026-12-04
 verified: 2026-11-09
-appliesTo: "AudioSilo 2.6.0 and 2.5.1; Audiobookshelf 2.37.2 (2.35.1 in the published matching); BookOrbit 3.6.0; Grimmory 3.5.0. Published matching covers AudioSilo 2.6.0 (LibraForge, 8 November 2026)."
+appliesTo: "AudioSilo 2.6.0 and 2.5.1; Audiobookshelf 2.37.2 (2.35.1 in the published matching); BookOrbit 3.6.0; Grimmory 3.5.0. Published matching covers AudioSilo 2.6.0 (LibraForge, 8 November 2026). AudioSilo single sign-on from 2.7.0."
 tags: [comparison, audiobookshelf, bookorbit, grimmory, metadata, benchmarks]
 covers:
   - app:stores
@@ -14,16 +14,20 @@ covers:
   - server:ebooks
   - server:podcasts
   - server:household
+  - server:oidc
   - app:offline
   - app:car
   - app:watch
   - docs:/users/admin/libraries
+  - docs:/users/admin/single-sign-on
 related:
   - audiosilo-vs-audiobookshelf
   - moving-from-audiobookshelf
   - self-hosted-audiobook-server
 glance: competition
 revisions:
+  - date: 2026-12-04
+    note: "Updated the single sign-on comparison for AudioSilo 2.7.0."
   - date: 2026-11-10
     note: "Rewritten to be shorter and easier to read. No facts changed."
   - date: 2026-11-09
@@ -133,7 +137,7 @@ Start with the jobs you need done. These are documented capabilities, not a clai
 
 | Server | Reasons to choose it | Tradeoffs to weigh |
 |---|---|---|
-| AudioSilo | Read-only library access, cross-platform listening and household controls | No documented OIDC; companion EPUB rather than a standalone ebook library; Bridge needed for podcast fetching |
+| AudioSilo | Read-only library access, cross-platform listening, household controls and [OpenID Connect single sign-on](https://docs.audiosilo.app/users/admin/single-sign-on) for the console and web player from 2.7.0 | Phone apps still use QR pairing. Ebooks are limited to companion EPUBs. Podcast fetching needs the Bridge. |
 | Audiobookshelf | Established audiobook/podcast tools, file editing and a broad client ecosystem | Its official apps are beta; some device features come from third-party clients |
 | BookOrbit | Broad reading library, iPhone/Watch listening, reader-device sync, OIDC and chapter timing editing | PostgreSQL required; Android app not shipped in the cited release |
 | Grimmory | Browser reading, personal shelves, OPDS/Kobo support and OIDC | MariaDB required; integrated offline audiobook playback and phone apps not established by the inspected sources |
@@ -144,7 +148,7 @@ More sources behind the grid:
 
 - **Audiobookshelf:** [OIDC sign-in](https://github.com/advplyr/audiobookshelf/blob/edb1f7efc92ecacdef51aafb4d9d5054ce10604f/server/auth/OidcAuthStrategy.js). [Absorb](https://github.com/pounat/absorb) adds CarPlay and Android Auto, and [AudioBooth](https://github.com/AudioBooth/AudioBooth) offers Apple Watch listening, so AudioSilo's [CarPlay and Android Auto](https://github.com/KodeStar/audiosilo-docs/blob/cfa9fc51d45132f9deeb8bbc5342c651b5fa8baf/docs-users/listening/in-the-car.md) are not exclusive.
 - **BookOrbit:** syncs with Kobo and KOReader. Its [chapter editor](https://github.com/bookorbit/bookorbit/blob/a96ff0c85a4c25e9126dfa4c71ea87537a3baf7a/server/src/modules/chapter-editor/chapter-editor.controller.ts) edits timing as well as titles; AudioSilo can [rename chapters and choose generated or community lists](https://github.com/KodeStar/audiosilo-docs/blob/cfa9fc51d45132f9deeb8bbc5342c651b5fa8baf/docs-users/admin/books.md). It also has [podcasts](https://github.com/bookorbit/bookorbit/blob/a96ff0c85a4c25e9126dfa4c71ea87537a3baf7a/server/src/modules/podcast/podcast.controller.ts) and [synchronized EPUB output using optional alignment tools](https://github.com/bookorbit/bookorbit/blob/a96ff0c85a4c25e9126dfa4c71ea87537a3baf7a/docs/READ_ALOUD.md).
-- **Grimmory:** standalone ebook, PDF and comic libraries in the browser, with shelves, reading progress and e-reader access. Its [documented OIDC support](https://github.com/grimmory-tools/grimmory/blob/402e89b4452f8e2b17ab95f16c1621c003516cd2/README.md) may settle it for a household that already uses an identity provider.
+- **Grimmory:** standalone ebook, PDF and comic libraries in the browser, with shelves, reading progress and e-reader access. It also supports [OIDC sign-in](https://github.com/grimmory-tools/grimmory/blob/402e89b4452f8e2b17ab95f16c1621c003516cd2/README.md).
 - **AudioSilo:** [offline downloads](https://github.com/KodeStar/audiosilo-docs/blob/cfa9fc51d45132f9deeb8bbc5342c651b5fa8baf/docs-users/listening/offline-downloads.md), [household controls](https://github.com/KodeStar/audiosilo-docs/blob/cfa9fc51d45132f9deeb8bbc5342c651b5fa8baf/docs-users/admin/users-and-invites.md) and [spoiler-safe recaps and characters](https://github.com/KodeStar/audiosilo-docs/blob/cfa9fc51d45132f9deeb8bbc5342c651b5fa8baf/docs-users/listening/recaps-and-characters.md). The server reads your folders; the optional Bridge does the writing and heavy jobs. Server 2.6.0 lets you [follow the narration in the companion EPUB, offline too](https://github.com/KodeStar/audiosilo-docs/blob/cfa9fc51d45132f9deeb8bbc5342c651b5fa8baf/docs-users/listening/reading-the-ebook.md).
 
 Already on Audiobookshelf? Trying AudioSilo needn't mean moving your files first. [Moving from Audiobookshelf](/blog/moving-from-audiobookshelf/) covers a gradual trial. You can also stay, and use AudioSilo Meta as [a custom metadata provider for Audiobookshelf](https://meta.audiosilo.app/audiobookshelf).

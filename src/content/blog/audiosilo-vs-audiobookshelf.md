@@ -3,9 +3,9 @@ title: "AudioSilo vs Audiobookshelf: features and benchmarks compared"
 description: Is AudioSilo a good Audiobookshelf alternative? What each one does that the other doesn't, and benchmarks on the same server and library that you can rerun.
 kind: guide
 published: 2026-10-28
-updated: 2026-11-10
+updated: 2026-12-04
 verified: 2026-10-30
-appliesTo: Server 2.5.1 (first run 2.5.0); apps 2.5.0 (App Store and Android APK) and 2.0.0 (Google Play); Audiobookshelf 2.37.2
+appliesTo: Server 2.5.1 (first run 2.5.0); apps 2.5.0 (App Store and Android APK) and 2.0.0 (Google Play); Audiobookshelf 2.37.2. AudioSilo single sign-on from 2.7.0.
 tags: [audiobookshelf, comparison, performance, benchmarks]
 covers:
   - server:scanner
@@ -15,10 +15,12 @@ covers:
   - server:podcasts
   - server:cast
   - server:household
+  - server:oidc
   - app:stores
   - app:car
   - docs:/users/admin/libraries
   - docs:/users/admin/import
+  - docs:/users/admin/single-sign-on
   - docs:/users/listening/reading-the-ebook
 related:
   - moving-from-audiobookshelf
@@ -31,6 +33,8 @@ supersededBy: audiosilo-vs-the-competition
 supersededNote: "There's a newer comparison: AudioSilo 2.6.0 and 2.5.1 against Audiobookshelf, BookOrbit and Grimmory, measured again on a different storage route, with published matching results. Its first-scan, CPU and memory figures replace the ones below."
 glance: audiobookshelf
 revisions:
+  - date: 2026-12-04
+    note: "Updated the single sign-on comparison for AudioSilo 2.7.0."
   - date: 2026-11-10
     note: "Rewritten to be shorter and easier to read. No facts changed."
   - date: 2026-11-09
@@ -39,7 +43,7 @@ revisions:
     note: "Benchmarks re-run with AudioSilo 2.5.1: first scans about 30 times quicker than Audiobookshelf and now lighter on CPU too; the library disk is an NVMe SSD, not a hard disk; app 2.5.0 is on the App Store."
 ---
 
-Yes, AudioSilo is a good Audiobookshelf alternative if what you want is audiobooks. AudioSilo never writes to your folders, has released phone apps in the App Store and Google Play, and has a player built around listening to whole books. Audiobookshelf fits better if you also want an ebook library, browser uploads and tag editing, podcasts without an extra container, single sign-on, or its big ecosystem of third-party apps and tools.
+Yes, AudioSilo is a good Audiobookshelf alternative if what you want is audiobooks. AudioSilo never writes to your folders, has released phone apps in the App Store and Google Play, and has a player built around listening to whole books. Audiobookshelf fits better if you also want an ebook library, browser uploads and tag editing, podcasts without an extra container, or its big ecosystem of third-party apps and tools.
 
 On the same low-power home server, AudioSilo 2.5.1 was quicker and lighter on almost every measure. Audiobookshelf sent an already-resized cover a little sooner, and its one health-page query was level or slightly quicker on two of the three libraries. [The results](#the-results) have the details.
 
@@ -50,7 +54,6 @@ On the same low-power home server, AudioSilo 2.5.1 was quicker and lighter on al
 - **Ebooks as a library of their own:** EPUB, PDF, comics, AZW3 and MOBI, ebook-only books, and sending a book to a Kindle. AudioSilo reads the EPUB beside an audiobook; e-reader support (OPDS and Send to Kindle) is on our roadmap.
 - **Changing your files from the browser:** uploads, writing tags and covers, merging into one M4B and editing chapters. Uploads and retagging are on our roadmap for the Bridge, the optional companion container that is allowed to write.
 - **Podcasts with nothing extra to run.** AudioSilo's need the Bridge, and episodes stream.
-- **Single sign-on** with OpenID Connect (Authentik, Authelia, Keycloak and the like). On our roadmap.
 - **Metadata from many sources**, plus custom providers. Audiobookshelf can also [use AudioSilo's community database](https://meta.audiosilo.app/audiobookshelf).
 - **A big ecosystem:** many third-party apps and tools, a web app in over 40 languages to AudioSilo's handful, plus RSS feeds, share links, playlists and a folder watcher.
 
@@ -153,6 +156,7 @@ This compares different things. Audiobookshelf has no health page, so we used it
 
 ## Good to know
 
+- **Single sign-on.** Both servers support OpenID Connect. From 2.7.0, AudioSilo offers it only in the console and web player. Its native apps can still pair by QR code. [Set up single sign-on in AudioSilo](https://docs.audiosilo.app/users/admin/single-sign-on).
 - **Android app versions at the time:** Android Auto and casting needed app 2.1 or later, which meant [the APK from GitHub](https://docs.audiosilo.app/users/listening/mobile-apps#android-without-google-play), as Google Play still had 2.0.0. Reading the EPUB in the apps came with app 2.5.0, in the App Store and, on Android, in the APK.
 - **Trying both:** they can run side by side on the same folders, because AudioSilo only reads them. [Moving from Audiobookshelf to AudioSilo](/blog/moving-from-audiobookshelf/) walks through it, including [importing everyone's listening history](https://docs.audiosilo.app/users/admin/import). If you stay with Audiobookshelf, its metadata can still come from [AudioSilo's community database](https://meta.audiosilo.app/audiobookshelf).
 
