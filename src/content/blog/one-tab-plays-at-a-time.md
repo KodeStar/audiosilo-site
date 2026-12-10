@@ -23,7 +23,7 @@ related:
   - player-tips
 ---
 
-In the web player, only one tab plays at a time. Press play in a second tab and the first one pauses and says **Playing in another tab**. With the same book in both tabs, the tab you go back to carries on from where the other one got to.
+In the web player, only one tab plays at a time. Press play in a second tab and the first one pauses and says **Playback started in another tab**. With the same book in both tabs, the tab you go back to carries on from where the other one got to.
 
 This is new in the web player that comes with AudioSilo 2.7.0.
 
@@ -41,7 +41,7 @@ Now one tab plays, its listening is recorded once, and the saved place no longer
 To move playing from one tab to another:
 
 1. Start a book in one tab.
-2. Press play in another tab. The first tab pauses. When you look at it, it shows **Playing in another tab**.
+2. Press play in another tab. The first tab pauses. When you look at it, it shows **Playback started in another tab**.
 3. To take it back, press play in the first tab.
 
 The second tab now pauses in turn, and the first tab plays.
@@ -76,9 +76,8 @@ Undo waits for that send, then takes the finish back. The book ends up not finis
 ## Good to know
 
 - A tab left open from before the update doesn't follow the new rule. Reload it once after your server moves to 2.7.0.
-- Two windows side by side, both in view, are never brought to the front. So the paused one shows the place it stopped at until you press play, then it moves to the other window's place.
 - The apps on iPhone, iPad and Android have no tabs, so nothing changes there.
 
 ## More
 
-The User Guide covers this under [Play a book: Good to know](https://docs.audiosilo.app/users/listening/playback#good-to-know), and the **Back to** button under [Undo a jump](https://docs.audiosilo.app/users/listening/full-player#undo-a-jump). For how the tabs agree, see [One tab plays at a time](https://docs.audiosilo.app/developers/frontend/playback#one-tab-plays-at-a-time-web) in the developer docs.
+The User Guide covers this under [Switch between browser tabs](https://docs.audiosilo.app/users/listening/playback#switch-between-browser-tabs), and the **Back to** button under [Undo a jump](https://docs.audiosilo.app/users/listening/full-player#undo-a-jump). For how the tabs agree, see [One tab plays at a time](https://docs.audiosilo.app/developers/frontend/playback#one-tab-plays-at-a-time-web) in the developer docs.
