@@ -28,7 +28,8 @@ export const APP_STORE_URL = 'https://apps.apple.com/us/app/audiosilo/id67834313
 /** Android app (live on Google Play since 2026-10-12; 2.5.0 as of 2026-11-08). */
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=app.audiosilo'
 /** The app's latest GitHub release: each one since 2.5.0 carries the Android APK
-    (AudioSilo-<version>.apk). The asset name is versioned, so link the release page. */
+    (AudioSilo-<version>.apk), and since 2.7.0 the Wear OS APK beside it
+    (AudioSilo-wear-<version>.apk). The asset names are versioned, so link the release page. */
 export const APK_RELEASE_URL = 'https://github.com/KodeStar/audiosilo-frontend/releases/latest'
 /** Obtainium: installs Android apps from their GitHub releases and offers each update. */
 export const OBTAINIUM_URL = 'https://github.com/ImranR98/Obtainium'

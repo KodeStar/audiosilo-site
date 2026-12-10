@@ -2,17 +2,21 @@
 /**
  * The Android APK route beside Google Play: the latest GitHub release, Obtainium
  * for updates, and the one-source note. Every app release since 2.5.0 carries
- * the APK. Shared by the app cards (download, player) and the home page.
+ * the phone APK (AudioSilo-<version>.apk); from 2.7.0 the Wear OS APK
+ * (AudioSilo-wear-<version>.apk) sits beside it, so the note names the phone one.
+ * The app shares the server's version, so the name comes from SERVER_VERSION.
+ * Shared by the app cards (download, player) and the home page.
  * The copy assumes the Play listing beside it, so it renders nothing until
  * ANDROID_LIVE.
  */
 import { APK_DOCS_URL, APK_RELEASE_URL, OBTAINIUM_URL } from '@/data/links'
-import { ANDROID_LIVE } from '@/data/status'
+import { ANDROID_LIVE, SERVER_VERSION } from '@/data/status'
 
 interface Props {
   class?: string
 }
 const { class: className } = Astro.props
+const version = SERVER_VERSION.replace(/^v/, '')
 ---
 
 {ANDROID_LIVE && (
@@ -23,8 +27,14 @@ const { class: className } = Astro.props
     and keep it up to date.
   </p>
   <p class="mt-2">
+    The phone app is <code class="ic">AudioSilo-{version}.apk</code>: download that one, and pick it if
+    Obtainium asks which APK. The one with <code class="ic">wear</code> in its name is the Wear OS app, for
+    the watch.
+  </p>
+  <p class="mt-2">
     Pick one source: the two can't update each other. Switching means uninstalling, which removes the
-    app's downloads and sign-ins. Your progress stays on your server.
+    app's downloads and sign-ins. Your progress stays on your server. A phone app from GitHub only talks to
+    the watch app from GitHub, so install both from the same place.
     <a href={APK_DOCS_URL} target="_blank" rel="noopener" class="link">How to install it</a>
   </p>
 </div>
