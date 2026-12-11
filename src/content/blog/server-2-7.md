@@ -3,8 +3,9 @@ title: "AudioSilo Server 2.7: books that match themselves, LibriVox, single sign
 description: "New books fill in their own details, free LibriVox books in a few taps, single sign-on for the console and web player, a Wear OS app, edited chapters and offline podcast episodes."
 kind: release
 published: 2026-12-10
-verified: 2026-12-10
-appliesTo: Server 2.7.0 with its bundled web player, app 2.7.0, Bridge 0.7.0
+updated: 2026-12-11
+verified: 2026-12-11
+appliesTo: Server 2.7.0 and 2.7.1 with their bundled web player, apps 2.7.0 and 2.7.1, Bridge 0.7.0
 tags: [release, server, metadata, librivox, sso, wear-os, podcasts, bridge]
 covers:
   - app:stores
@@ -60,13 +61,16 @@ related:
   - saves-once-a-minute-in-the-background
   - back-up-before-upgrading
   - server-2-6
+revisions:
+  - date: 2026-12-11
+    note: "Server 2.7.1: High contrast is now System, On or Off, and Off keeps the normal colours. App 2.7.1 is the one going to the App Store and Google Play."
 ---
 
 AudioSilo Server **2.7.0** came out on 10 December. New books can now fill in their own details from the community database. An admin can add free LibriVox books in a few taps. The console and the web player can sign people in through your identity provider, and Android phones get a Wear OS watch app.
 
 **Bridge 0.7.0**, out the same day, downloads those LibriVox books and adds an agent backend for any OpenAI-compatible endpoint, including Ollama or LM Studio on your network.
 
-**Where it runs:** the new player features are in the **web player bundled with the server** (`/web`) and in **app 2.7.0**, which follows on the App Store and Google Play. On Android, you can install 2.7.0 now from the APK on [its GitHub release](https://github.com/KodeStar/audiosilo-frontend/releases/tag/v2.7.0) (see [Android without Google Play](https://docs.audiosilo.app/users/listening/mobile-apps#android-without-google-play)). Older apps keep working with the new server.
+**Where it runs:** the new player features are in the **web player bundled with the server** (`/web`) and in the apps from 2.7.0. **App 2.7.1**, on its way to the App Store and Google Play, is the first store release with them. On Android, you can install 2.7.0 now from the APK on [its GitHub release](https://github.com/KodeStar/audiosilo-frontend/releases/tag/v2.7.0) (see [Android without Google Play](https://docs.audiosilo.app/users/listening/mobile-apps#android-without-google-play)). Older apps keep working with the new server.
 
 ## How to update
 
@@ -123,9 +127,18 @@ The server can also notify you of new episodes, a feed that keeps failing and a 
 
 ## Easier to see and read
 
-The themes meet WCAG AA contrast, and **High contrast** in **Settings > Appearance** follows your device or can be set by hand. Layouts stack and wrap at larger text sizes, and screen readers get proper modal sheets. See [Accessibility](https://docs.audiosilo.app/users/listening/settings#accessibility).
+The themes meet WCAG AA contrast. **High contrast** in **Settings > Appearance** is **System**, **On** or **Off** from 2.7.1 (see below). Layouts stack and wrap at larger text sizes, and screen readers get proper modal sheets. See [Accessibility](https://docs.audiosilo.app/users/listening/settings#accessibility).
 
 The ebook reader hides its top bar while you read. Tap the middle of the page to bring it back. Page colours include **Black**.
+
+## Server 2.7.1: high contrast
+
+**Server 2.7.1** came out on 11 December. It changes only the player's high contrast:
+
+- **High contrast makes text stronger and sets cards apart by their colour**, instead of drawing a bright outline around every card, row and button. In Dark the cards are a step lighter. In Light they are white on a slightly darker page.
+- **Settings > Appearance > High contrast is System, On or Off.** **System**, the default, follows your device's contrast setting. **Off** keeps the normal colours even when your device asks for more contrast. If you had it **On**, it stays on.
+
+It is in the web player bundled with server 2.7.1 and in app 2.7.1. There are no database migrations and nothing to change in `config.yaml`. The Bridge stays on 0.7.0. See [High contrast](https://docs.audiosilo.app/users/listening/settings#high-contrast) and the [v2.7.1 notes](https://github.com/KodeStar/audiosilo-server/releases/tag/v2.7.1).
 
 ## The web player, one tab at a time
 
