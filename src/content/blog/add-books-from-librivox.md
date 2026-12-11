@@ -3,8 +3,9 @@ title: "Add free LibriVox audiobooks to your library from AudioSilo"
 description: "Admins can search LibriVox in the console or the player, and the Bridge downloads the recording into a library, already matched. Matched books link back to LibriVox."
 kind: feature
 published: 2026-12-10
-verified: 2026-12-10
-appliesTo: Server 2.7.0, app 2.7.0, Bridge 0.7.0
+updated: 2026-12-11
+verified: 2026-12-11
+appliesTo: Server 2.7.0, app 2.7.0 (Android) and 2.7.1, Bridge 0.7.0
 tags: [librivox, bridge, metadata, library, player]
 covers:
   - server:librivox
@@ -35,6 +36,9 @@ screenshots:
     alt: "The web player's Find on LibriVox page: a search for The Wind in the Willows, with Add to Books under each recording"
     caption: "Find on LibriVox in the web player. The book goes to the library you opened it from."
     address: "Web player"
+revisions:
+  - date: 2026-12-11
+    note: "App 2.7.0 came out only for Android; on iPhone, Find on LibriVox comes with app 2.7.1."
 ---
 
 From 2.7.0, an admin can search LibriVox's free public-domain audiobooks from AudioSilo and add one to a books library. Your Bridge downloads the recording, files it in the library and has the server index it. The book arrives matched to its LibriVox recording, with no matching by hand.
@@ -47,7 +51,7 @@ The search reads the LibriVox catalogue in AudioSilo's community metadata databa
 - **Server 2.7.0** with community metadata on, in **Server > Settings > Community metadata**.
 - **A paired Bridge on 0.7.0**, updated together with your server.
 - **The books library shown as Ready** in **Server > Settings > Bridge**, so the Bridge can write to it.
-- To add from the player: **app 2.7.0**, or the web player in server 2.7.0.
+- To add from the player: **app 2.7.0** on Android, **app 2.7.1** on iPhone (on its way to the App Store), or the web player in server 2.7.0.
 
 ## Add a book in the console
 
