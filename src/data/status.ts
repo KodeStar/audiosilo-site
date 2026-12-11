@@ -31,7 +31,7 @@ export const SUPPORT_CARD_LIVE = true
 export const APPLE_WATCH_LIVE = true
 
 /**
- * The Wear OS app is on Google Play: it ships with Android app 2.7.0 as its own
+ * The Wear OS app is on Google Play: it ships with Android app 2.7.1 as its own
  * listing on the Wear OS track, reviewed apart from the phone app. Flip it only
  * once the owner has seen it live on Play (there is no lookup to check). False
  * words it as out as an APK on the GitHub app release, with Google Play to
@@ -89,7 +89,7 @@ export const WATCH_POINTS: string[] = APPLE_WATCH_LIVE && WEAR_OS_LIVE
       : []
 
 /** Latest server release, the fallback when the live GitHub lookup fails. */
-export const SERVER_VERSION = 'v2.7.0'
+export const SERVER_VERSION = 'v2.7.1'
 
 /** The native apps' platforms, for "the iPhone and iPad app" or "on iPhone and iPad". */
 export const APP_PLATFORMS = ANDROID_LIVE ? 'iPhone, iPad and Android' : 'iPhone and iPad'
