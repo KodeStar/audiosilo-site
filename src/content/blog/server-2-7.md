@@ -70,7 +70,7 @@ AudioSilo Server **2.7.0** came out on 10 December, and **2.7.1** on 11 December
 
 **Bridge 0.7.0**, out the same day, downloads those LibriVox books and adds an agent backend for any OpenAI-compatible endpoint, including Ollama or LM Studio on your network.
 
-**Where it runs:** the new player features are in the **web player bundled with the server** (`/web`) and in the apps from 2.7.0. **App 2.7.1** is the first store release with them. It is on its way to the App Store and Google Play. On Android, you can install 2.7.0 now from the APK on [its GitHub release](https://github.com/KodeStar/audiosilo-frontend/releases/tag/v2.7.0) (see [Android without Google Play](https://docs.audiosilo.app/users/listening/mobile-apps#android-without-google-play)). Older apps keep working with the new server.
+**Where it runs:** the new player features are in the **web player bundled with the server** (`/web`) and in **app 2.7.1**, the first App Store and Google Play release with them. It is on its way to both stores. App 2.7.0 came out only for Android. You can install it now from the APK on [its GitHub release](https://github.com/KodeStar/audiosilo-frontend/releases/tag/v2.7.0) (see [Android without Google Play](https://docs.audiosilo.app/users/listening/mobile-apps#android-without-google-play)). Older apps keep working with the new server.
 
 ## How to update
 
@@ -104,7 +104,7 @@ The **Wear OS app** plays books downloaded to the watch without your phone, and 
 
 The Wear OS app is coming to Google Play. Until then, it is on [the app's GitHub release](https://github.com/KodeStar/audiosilo-frontend/releases/tag/v2.7.0) as `AudioSilo-wear-2.7.0.apk`. Install the phone and watch apps from the same place, because they only talk to each other then. See [AudioSilo on Wear OS](/blog/wear-os/).
 
-On **Apple Watch**, your iPhone can now send the original files of a book whose every part is AAC (M4B, M4A or MP4), instead of the watch copy. It shows both sizes and asks. See [Watch copy or original quality](https://docs.audiosilo.app/users/listening/apple-watch#watch-copy-or-original-quality).
+On **Apple Watch**, iPhone app 2.7.1 can send the original files of a book whose every part is AAC (M4B, M4A or MP4), instead of the watch copy. It shows both sizes and asks. See [Watch copy or original quality](https://docs.audiosilo.app/users/listening/apple-watch#watch-copy-or-original-quality).
 
 ## Edit chapters, keep recordings together
 
@@ -135,7 +135,7 @@ The ebook reader hides its top bar while you read. Tap the middle of the page to
 
 2.7.1 changes only the player's **High contrast** setting:
 
-- **High contrast no longer outlines every card, row and button.** It makes text stronger and sets cards apart by their colour. In **Dark** the cards are a step lighter. In **Light** they are white on a slightly darker page.
+- **High contrast no longer outlines every card, row and button.** It makes text and status colours stronger and sets cards apart by their colour. In **Dark** the cards are a step lighter. In **Light** they are white on a slightly darker page.
 - **Settings > Appearance > High contrast is System, On or Off.** **System**, the default, follows your device's contrast setting. **Off** keeps the normal colours even when your device asks for more contrast. If you had it **On**, it stays on.
 
 It is in the web player bundled with server 2.7.1 and in app 2.7.1. Nothing changes in `config.yaml`, and the Bridge stays on 0.7.0. See [High contrast](https://docs.audiosilo.app/users/listening/settings#high-contrast).
@@ -182,7 +182,7 @@ In the background, or with a downloaded book, the apps and the web player send y
 
 - **Links out of a library are no longer followed.** A symbolic link or Windows junction leading outside a library folder is ignored. Point the library at the real folder instead.
 - **`config.yaml` now holds only the settings you changed**, so future changes to defaults reach your server.
-- **Going back to 2.6.x:** restore the backup taken before the upgrade. A backup made by 2.7.0 is refused by an older server.
+- **Going back to 2.6.x:** restore the backup taken before the upgrade. A backup made by 2.7.0 or 2.7.1 is refused by an older server.
 - **A 2.6.0 player open during a long start** can keep showing "Couldn't load" until you tap **Retry** or reload. A 2.7.0 player picks up by itself.
 - **What was tested on hardware:** the apps on an iPhone and a Pixel, and Chromecast on a TV. The watch apps ran on the simulator and the emulator. Android Auto, CarPlay in a car and headset buttons are still to be checked on real hardware.
 - **Known issue:** on Android, a cast session isn't picked up again after the app restarts.
