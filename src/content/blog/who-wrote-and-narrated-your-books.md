@@ -28,7 +28,7 @@ related:
 draft: true
 ---
 
-From AudioSilo 2.8, opening an author or narrator in the player or the admin console shows their portrait and a short description of who they are. The description is usually two sentences. Not everyone has one yet.
+From AudioSilo 2.8, opening an author or narrator in the player or the admin console shows their portrait and a short description of who they are. The description is usually two sentences. Not everyone has both yet.
 
 This is the description of Agatha Christie:
 
@@ -45,14 +45,15 @@ The portraits are illustrations, not photos. You can change their style in the p
 
 - **Server 2.8.0**, and **app 2.8.0** on a phone or tablet. The web player comes with the server.
 - **Look up community metadata** turned on by an admin, in **Server > Settings > Community metadata**.
-- **A book the community database knows.** At least one of the person's books must be matched, or have an ASIN or ISBN the database holds. To match the rest of your library, use [Match automatically](https://docs.audiosilo.app/users/admin/health#matching-every-book-at-once) in **Health**.
+- **A book the community database knows.** At least one of the person's books must be matched. An ASIN or ISBN in a file's tags isn't enough on its own. To match the rest of your library, use [Match automatically](https://docs.audiosilo.app/users/admin/health#matching-every-book-at-once) in **Health**.
 
 ## If someone shows nothing
 
 - **Their books are new, or newly matched.** The server looks for new people once a day, and also after a scan or a match, at most once an hour.
 - **The database has nothing for them yet.** About 5,500 people have a description so far. Some people have only a portrait, and some have neither.
-- **Two people share the name.** If your books credit two different people under one name, the server shows neither of them.
-- **You tapped a credit with two or more names.** The player opens them together, with no description. Open each person from **Authors** or **Narrators** instead.
+- **Two authors, or two narrators, share the name.** If your books credit both, the server shows nothing for either.
+- **Your books spell the name differently.** "Christie, Agatha" doesn't match "Agatha Christie".
+- **You tapped a credit with two or more names.** The player opens them together, with no portrait or description. Open each person from **Authors** or **Narrators** instead.
 
 ## Where descriptions come from
 
