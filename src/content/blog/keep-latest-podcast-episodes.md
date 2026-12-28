@@ -12,6 +12,8 @@ covers:
   - app:offline
   - app:settings
   - server:podcasts
+  - server:chapters
+  - server:bridge
   - bridge:podcasts
   - docs:/users/listening/podcasts
   - docs:/users/listening/offline-downloads
@@ -37,9 +39,14 @@ screenshots:
 draft: true
 ---
 
-From AudioSilo 2.8, the player can keep the newest episodes of each show you follow on your device. Choose 1, 3 or 5 per show, and they play with no connection to your server. The setting is off until you turn it on.
+From AudioSilo 2.8, the player can keep the newest 1, 3 or 5 episodes of each show you follow on your device. They play with no connection to your server. The setting is off until you turn it on.
 
 AudioSilo 2.8 also finds [chapters for more episodes](#chapters-for-more-episodes).
+
+## What it needs
+
+- **App 2.8.0** on a phone or tablet. The web player comes with server 2.8.0.
+- **A podcast library**, which your admin sets up with a Bridge. See [Podcasts in AudioSilo](/blog/podcasts/).
 
 ## Turn it on
 
@@ -57,11 +64,11 @@ You can also change it in **Settings > Up next and downloads**.
 
 <!-- screenshot:settings -->
 
-Each device has its own setting. Turning it on for your phone changes nothing on your tablet.
+Each device has its own setting, so turn it on for each one.
 
 ## What it downloads
 
-- **Only episodes your server already has.** It never asks the server to fetch one.
+- **Only episodes your server already has.** It never asks the server to fetch one. By default, the Bridge downloads only the newest three episodes of a show, so with **5** you may get fewer.
 - **Only shows you follow**, and never trailers.
 - **Your own downloads go first**, then your next books, then these episodes.
 - **It leaves free space on the device**: at least 1 GB, or a tenth of your storage if that's more.
@@ -70,17 +77,19 @@ The app looks for new episodes when you open it or come back to it.
 
 ## What it removes
 
-The setting removes only episodes it downloaded itself.
+The setting removes an episode it downloaded when:
 
-| It removes an episode when | It never removes |
-|---|---|
-| Enough newer ones are on the device | An episode you've started and not finished |
-| You finish it | The episode in your player |
-| You unfollow the show | An episode you downloaded yourself |
+- enough newer ones are on the device
+- you finish it
+- you unfollow the show
 
-If there's no room for both, the older episode goes before the newer one arrives.
+It never removes:
 
-You can remove one of these episodes yourself. The setting then leaves it alone until you restart the app or reload the web player.
+- an episode you've started and not finished
+- the episode in your player
+- an episode you downloaded yourself
+
+If you remove one of its episodes yourself, the setting leaves that episode alone until you restart the app or reload the web player.
 
 Turning the setting off removes nothing.
 
@@ -94,19 +103,12 @@ Some shows publish chapters without putting them in the audio file. Until now, A
 
 A line under the episode's chapters says where they came from, such as **Chapters from the show notes**.
 
-The Bridge looks for chapters when it downloads the episode. Episodes your server already has don't get them, unless the Bridge downloads the audio again.
-
-## What you need
-
-- **For the latest episodes**: app 2.8.0 on a phone or tablet. The web player comes with server 2.8.0.
-- **For the new chapters**: server 2.8.0 and Bridge 0.8.0.
-- **For podcasts in general**: a podcast library, which your admin sets up with a Bridge. See [Podcasts in AudioSilo](/blog/podcasts/).
+This needs server 2.8.0 and Bridge 0.8.0. The Bridge looks for chapters when it downloads an episode, so episodes already on your server stay as they are.
 
 ## Good to know
 
-- **You may get fewer than you chose.** By default, the Bridge downloads only the newest three episodes of a show, so with **5** you may not have five.
 - **A finished episode still counts.** If you finish the newest of three, the setting doesn't fetch an older one in its place.
-- **In the web player**, **Automatic downloads** starts at **Never**. A browser can't tell Wi-Fi from mobile data, so there **On Wi-Fi** downloads on any connection.
+- **In the web player**, **Automatic downloads** starts at **Never**, and **On Wi-Fi** downloads on any connection. See [why the web player streams by default](/blog/web-player-streams-by-default/).
 - **Over plain `http://`**, the web player can't keep downloads, so the setting doesn't appear.
 
 ## More
