@@ -3,7 +3,7 @@ title: "Keep the latest podcast episodes on your phone"
 description: "From AudioSilo 2.8, the player can keep the newest 1, 3 or 5 episodes of each show you follow on your device. More episodes have chapters too."
 kind: feature
 published: 2026-12-27
-verified: 2026-12-27
+verified: 2026-12-28
 appliesTo: App 2.8.0, server 2.8.0, Bridge 0.8.0 (not released yet)
 tags: [podcasts, downloads, offline, player, bridge]
 covers:
@@ -70,7 +70,7 @@ Each device has its own setting, so turn it on for each one.
 
 - **Only episodes your server already has.** It never asks the server to fetch one. By default, the Bridge downloads only the newest three episodes of a show, so with **5** you may get fewer.
 - **Only shows you follow**, and never trailers.
-- **Your own downloads go first**, then your next books, then these episodes.
+- **These episodes download last**, after the book you start, the downloads you asked for and your next books.
 - **It leaves free space on the device**: at least 1 GB, or a tenth of your storage if that's more.
 
 The app looks for new episodes when you open it or come back to it.
@@ -79,7 +79,7 @@ The app looks for new episodes when you open it or come back to it.
 
 The setting removes an episode it downloaded when:
 
-- enough newer ones are on the device
+- enough newer ones are on the device, or sooner if there's no room for both
 - you finish it
 - you unfollow the show
 
@@ -95,11 +95,11 @@ Turning the setting off removes nothing.
 
 ## Chapters for more episodes
 
-Some shows publish chapters without putting them in the audio file. Until now, AudioSilo read only the chapters in the file. From 2.8, the Bridge looks in three places and uses the first valid list:
+Some shows publish chapters without putting them in the audio file. Until now, AudioSilo read only the chapter markers in an MP3 file. From 2.8, the Bridge looks in three places and uses the first valid list:
 
-1. The audio file itself.
+1. The markers in the episode's MP3 file.
 2. The chapter list in the show's feed.
-3. The times written in the show notes, such as "12:30 Listener questions".
+3. The lines of the show notes that start with a time, such as "12:30 Listener questions".
 
 A line under the episode's chapters says where they came from, such as **Chapters from the show notes**.
 
@@ -108,7 +108,7 @@ This needs server 2.8.0 and Bridge 0.8.0. The Bridge looks for chapters when it 
 ## Good to know
 
 - **A finished episode still counts.** If you finish the newest of three, the setting doesn't fetch an older one in its place.
-- **In the web player**, **Automatic downloads** starts at **Never**, and **On Wi-Fi** downloads on any connection. See [why the web player streams by default](/blog/web-player-streams-by-default/).
+- **In the web player**, **Automatic downloads** starts at **Never**, and **On Wi-Fi** downloads on any connection. Choosing **On Wi-Fi** or **Always** also downloads each book you start. See [why the web player streams by default](/blog/web-player-streams-by-default/).
 - **Over plain `http://`**, the web player can't keep downloads, so the setting doesn't appear.
 
 ## More
